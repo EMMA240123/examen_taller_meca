@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Servicios</title>
+</head>
+<body>
+
+<h1>Servicios</h1>
+
+<a href="/">🏠 Volver</a>
+
+<h3>Agregar Servicio</h3>
+
+<form action="/servicios/agregar" method="post">
+
+Falla:
+<input type="text" name="falla" required><br><br>
+
+Vehículo:
+<select name="vehiculo_id" required>
+{% for v in vehiculos %}
+<option value="{{v.id}}">
+{{v.marca}} - {{v.modelo}}
+</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<button type="submit">Guardar</button>
+
+</form>
+
+<hr>
+
+<h3>Lista de Servicios</h3>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Falla</th>
+    <th>Vehículo</th>
+    <th>Acción</th>
+</tr>
+
+{% for s in servicios %}
+<tr>
+    <td>{{s.id}}</td>
+    <td>{{s.falla}}</td>
+    <td>{{s.vehiculo_id}}</td>
+    <td>
+        <a href="/servicios/eliminar/{{s.id}}">Eliminar</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
+

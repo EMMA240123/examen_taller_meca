@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clientes</title>
+</head>
+<body>
+
+<h1>Clientes</h1>
+
+<a href="/">🏠 Volver</a>
+
+<h3>Agregar Cliente</h3>
+
+<form action="/clientes/agregar" method="post">
+    Nombre: <input type="text" name="nombre" required><br><br>
+    Teléfono: <input type="text" name="telefono" required><br><br>
+    Email: <input type="email" name="email" required><br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<hr>
+
+<h3>Lista de Clientes</h3>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Teléfono</th>
+    <th>Email</th>
+    <th>Acción</th>
+</tr>
+
+{% for c in clientes %}
+<tr>
+    <td>{{c.id}}</td>
+    <td>{{c.nombre}}</td>
+    <td>{{c.telefono}}</td>
+    <td>{{c.email}}</td>
+    <td>
+        <a href="/clientes/eliminar/{{c.id}}">Eliminar</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
+

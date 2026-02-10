@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehículos</title>
+</head>
+<body>
+
+<h1>Vehículos</h1>
+
+<a href="/">🏠 Volver</a>
+
+<h3>Agregar Vehículo</h3>
+
+<form action="/vehiculos/agregar" method="post">
+
+Marca:
+<input type="text" name="marca" required><br><br>
+
+Modelo:
+<input type="text" name="modelo" required><br><br>
+
+Cliente:
+<select name="cliente_id" required>
+{% for c in clientes %}
+<option value="{{c.id}}">
+{{c.nombre}}
+</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<button type="submit">Guardar</button>
+
+</form>
+
+<hr>
+
+<h3>Lista de Vehículos</h3>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Marca</th>
+    <th>Modelo</th>
+    <th>Cliente</th>
+    <th>Acción</th>
+</tr>
+
+{% for v in vehiculos %}
+<tr>
+    <td>{{v.id}}</td>
+    <td>{{v.marca}}</td>
+    <td>{{v.modelo}}</td>
+    <td>{{v.cliente_id}}</td>
+    <td>
+        <a href="/vehiculos/eliminar/{{v.id}}">Eliminar</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
+
